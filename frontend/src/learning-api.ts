@@ -1,3 +1,4 @@
+import type { PageContent } from "./teacher-page-types";
 export type Meeting = { weekday: number; startTime: string; endTime: string };
 export type Course = {
   id: number;
@@ -30,6 +31,7 @@ export type PageResult<T> = {
   page: number;
 };
 export type Teacher = {
+  page?: PageContent;
   id: number;
   name: string;
   bio: string;

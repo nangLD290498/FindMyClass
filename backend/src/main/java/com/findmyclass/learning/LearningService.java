@@ -28,6 +28,7 @@ public class LearningService {
   private final HistoryRepository history;
   private final PageViewRepository views;
   private final int freeLimit;
+  private final com.findmyclass.teacher.TeacherPageService teacherPages;
 
   public LearningService(
       AccountRepository a,
@@ -36,6 +37,7 @@ public class LearningService {
       EnrollmentRepository e,
       HistoryRepository h,
       PageViewRepository v,
+      com.findmyclass.teacher.TeacherPageService teacherPages,
       @Value("${app.free-course-limit:-1}") int limit) {
     accounts = a;
     profiles = p;
@@ -44,6 +46,7 @@ public class LearningService {
     history = h;
     views = v;
     freeLimit = limit;
+    this.teacherPages = teacherPages;
   }
 
   public record MeetingInput(
@@ -88,7 +91,12 @@ public class LearningService {
   public record PageResult<T>(List<T> content, long totalElements, int totalPages, int page) {}
 
   public record TeacherView(
-      Long id, String name, String bio, String subjects, List<CourseView> courses) {}
+      Long id,
+      String name,
+      String bio,
+      String subjects,
+      List<CourseView> courses,
+      com.findmyclass.teacher.PageContent page) {}
 
   public record ApplyInput(
       @NotBlank @Pattern(regexp = "[+0-9() .-]{7,30}") String phone,
@@ -290,7 +298,8 @@ public class LearningService {
         p.getSubjects(),
         courses.findByTeacherIdAndStatusOrderByCreatedAtDesc(id, Course.Status.PUBLISHED).stream()
             .map(this::view)
-            .toList());
+            .toList(),
+        teacherPages.content(p));
   }
 
   public List<CourseView> ownCourses(String sub) {

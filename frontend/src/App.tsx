@@ -9,7 +9,6 @@ import { useUser, ErrorNotice, Loading, Retry, Protected } from "./session";
 import {
   Marketplace,
   CourseDetail,
-  TeacherPage,
   TeacherCourses,
   CourseEditor,
   Applications,
@@ -19,6 +18,11 @@ import {
   DashboardLinks,
 } from "./Features";
 import { Link } from "react-router-dom";
+import {
+  TeacherPage,
+  TeacherPageEditor,
+  TeacherInquiries,
+} from "./TeacherPage";
 
 function ArrowIcon() {
   return (
@@ -320,6 +324,14 @@ function Dashboard({ role }: { role: "teacher" | "student" }) {
   const user = useUser().data!;
   useEffect(() => {
     if (role !== "student") return;
+    const pendingTeacher = sessionStorage.getItem("pending-teacher");
+    if (pendingTeacher && /^\d+(\?utm_source=[^#]*)?$/.test(pendingTeacher)) {
+      sessionStorage.removeItem("pending-teacher");
+      window.location.assign(
+        "/teachers/" + pendingTeacher + "#teacher-contact",
+      );
+      return;
+    }
     const pending = sessionStorage.getItem("pending-course");
     if (pending && /^\d+(\?utm_source=[^#]*)?$/.test(pending)) {
       sessionStorage.removeItem("pending-course");
@@ -360,6 +372,22 @@ export function App() {
         <Route path="/courses" element={<Marketplace />} />
         <Route path="/courses/:id" element={<CourseDetail />} />
         <Route path="/teachers/:id" element={<TeacherPage />} />
+        <Route
+          path="/teacher/inquiries"
+          element={
+            <Protected path="/teacher">
+              <TeacherInquiries />
+            </Protected>
+          }
+        />
+        <Route
+          path="/student/inquiries"
+          element={
+            <Protected path="/student">
+              <TeacherInquiries student />
+            </Protected>
+          }
+        />
         <Route
           path="/teacher/courses"
           element={
@@ -420,7 +448,7 @@ export function App() {
           path="/teacher/profile/edit"
           element={
             <Protected path="/teacher">
-              <TeacherProfile editing />
+              <TeacherPageEditor />
             </Protected>
           }
         />

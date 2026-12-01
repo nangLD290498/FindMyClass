@@ -168,3 +168,7 @@ Google sign-in, role onboarding, teacher profiles, course management, public tea
 See [MVP implementation notes](docs/IMPLEMENTATION.md) for provisional product rules, supported flows, deferred features, and validation commands. The [BRD](docs/BRD.md) remains a draft with open product questions; implementation defaults do not mark those questions as approved.
 
 Run `npm run test:fullstack` from `frontend` for the browser-to-backend workflow using an isolated H2 database and test-only simulated identities. Run `npm test` for the mocked authentication UI suite. Use the dedicated MySQL test setup above to validate MySQL migrations and manually sign in to check Google OAuth.
+
+## Teacher information pages
+
+Teachers can customize their public page with a portrait, introductory audio, experience/qualifications, teaching approach, FAQs, lesson highlights, and clearly labeled student stories. The editor includes live desktop/mobile previews. Students can send private consultation requests, and teachers manage them in a separate inbox. See [Teacher page documentation](docs/TEACHER_PAGE.md) for supported formats, privacy rules, and setup.

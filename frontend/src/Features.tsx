@@ -67,7 +67,7 @@ function QueryState({
     <Retry error={query.error} retry={() => void query.refetch()} />
   ) : null;
 }
-function CourseCard({ course: c }: { course: Course }) {
+export function CourseCard({ course: c }: { course: Course }) {
   return (
     <article className="course-card">
       <div className="course-art" aria-hidden="true">
@@ -237,7 +237,11 @@ export function Marketplace() {
     </section>
   );
 }
-function useTrack(kind: "courseId" | "teacherId", id: number, ready: boolean) {
+export function useTrack(
+  kind: "courseId" | "teacherId",
+  id: number,
+  ready: boolean,
+) {
   const sent = useRef("");
   const source = sourceQuery();
   useEffect(() => {
@@ -346,12 +350,13 @@ export function CourseDetail() {
               <Link
                 className="primary button-link"
                 to="/login"
-                onClick={() =>
+                onClick={() => {
+                  sessionStorage.removeItem("pending-teacher");
                   sessionStorage.setItem(
                     "pending-course",
                     String(c.id) + sourceSuffix(),
-                  )
-                }
+                  );
+                }}
               >
                 Đăng nhập để đăng ký
               </Link>
@@ -398,39 +403,13 @@ export function CourseDetail() {
     </section>
   );
 }
-export function TeacherPage() {
-  const { id } = useParams();
-  const q = useQuery({
-    queryKey: ["public-teacher", id],
-    queryFn: () => api<Teacher>("/api/public/teachers/" + id),
-  });
-  useTrack("teacherId", Number(id), q.isSuccess);
-  if (q.error || !q.data) return <QueryState query={q} />;
-  return (
-    <section className="feature-page">
-      <Heading title={q.data.name} description={q.data.subjects} />
-      <div className="panel">
-        <h2>Giới thiệu giáo viên</h2>
-        <p className="preserve-lines">{q.data.bio}</p>
-      </div>
-      <h2>Các khóa học đang tuyển sinh</h2>
-      <div className="course-grid">
-        {q.data.courses.map((c) => (
-          <CourseCard course={c} key={c.id} />
-        ))}
-      </div>
-      {!q.data.courses.length && (
-        <Empty>Giáo viên chưa có khóa học công khai.</Empty>
-      )}
-    </section>
-  );
-}
 export function TeacherNav() {
   return (
     <nav className="section-nav" aria-label="Quản lý giáo viên">
       <Link to="/teacher/courses">Khóa học</Link>
       <Link to="/teacher/applications">Đăng ký & CRM</Link>
       <Link to="/teacher/analytics">Thống kê</Link>
+      <Link to="/teacher/inquiries">Lời nhắn tư vấn</Link>
       <Link to="/teacher/share">Trang tuyển sinh</Link>
       <Link to="/teacher/plan">Gói dịch vụ</Link>
     </nav>
@@ -443,6 +422,7 @@ export function DashboardLinks({ role }: { role: "teacher" | "student" }) {
     <nav className="section-nav">
       <Link to="/courses">Tìm lớp học</Link>
       <Link to="/student/applications">Đăng ký của tôi</Link>
+      <Link to="/student/inquiries">Lời nhắn của tôi</Link>
     </nav>
   );
 }

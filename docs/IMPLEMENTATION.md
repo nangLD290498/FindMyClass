@@ -2,6 +2,8 @@
 
 Date: 20 November 2026. The BRD remains a draft. This document records the implementation baseline used to make the confirmed feature groups testable; it does not mark unanswered BRD questions as approved.
 
+> Update (1 December 2026): rich teacher pages, image/audio uploads, themes, FAQs, student stories and private consultation requests are now supported. See [TEACHER_PAGE.md](TEACHER_PAGE.md). The table below records the original increment; the newer teacher-page document supersedes its statements about those features.
+
 ## Included
 
 - Existing Google sign-in, role selection, and teacher onboarding retained.

@@ -44,6 +44,8 @@ class LearningFlowTest {
   void clean() {
     for (String table :
         List.of(
+            "teacher_inquiries",
+            "teacher_media",
             "enrollment_history",
             "enrollments",
             "page_views",

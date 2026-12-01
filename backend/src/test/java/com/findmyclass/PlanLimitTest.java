@@ -33,6 +33,8 @@ class PlanLimitTest {
   void clean() {
     for (String t :
         List.of(
+            "teacher_inquiries",
+            "teacher_media",
             "enrollment_history",
             "enrollments",
             "page_views",
